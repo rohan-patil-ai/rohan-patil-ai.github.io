@@ -1,0 +1,109 @@
+% !TeX program = xelatex
+%---------------------------------------------------------------------------
+% Rohan Sanjay Patil - Master CV Databank (Source of Truth for DeepSeek)
+% Pairing: Use with tailored_cv_template.tex (Claude scshape + photo layout)
+%---------------------------------------------------------------------------
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.35cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Helvetica Neue}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{1E3A5F}
+\definecolor{muted}{HTML}{4B5563}
+\definecolor{rulegray}{HTML}{CBD5E1}
+
+\hypersetup{colorlinks=true,urlcolor=accent,pdfborder={0 0 0}}
+\pagestyle{empty}
+
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection}{0em}{}[\vspace{-3pt}{\color{rulegray}\rule{\linewidth}{0.7pt}}\vspace{-1pt}]
+\titlespacing{\section}{0pt}{9pt}{4pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1.5pt,topsep=1pt,parsep=0pt}
+
+\begin{document}
+
+% Header with portrait (sanitize_photo replaces fbox or keeps graphicx)
+\noindent
+\begin{minipage}[c]{0.78\linewidth}
+  {\LARGE\bfseries Rohan Sanjay Patil}\\[1pt]
+  {\normalsize\color{accent} AI Engineer $\mid$ Industrial AI, Agentic Systems, GraphRAG, Evaluation and MLOps}\\[2pt]
+  {\small\color{muted} Munich, Germany $\mid$ +49 155 10834044 $\mid$ rohanpatilrsp@gmail.com\\
+  \href{https://linkedin.com/in/rohan-patil18}{linkedin.com/in/rohan-patil18} $\mid$
+  \href{https://github.com/rohan-patil-ai}{github.com/rohan-patil-ai}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.19\linewidth}
+  \centering
+  \includegraphics[width=2.1cm,height=2.4cm,keepaspectratio]{image.png}
+\end{minipage}
+
+\section*{Profile}
+{\small AI Engineer building AI agents that have to be right, not just impressive. Hands-on production and research experience in multi-agent orchestration, 10M+ node Neo4j knowledge graphs, GraphRAG, vLLM serving, LoRA and GRPO fine-tuning, and GitOps Kubernetes platforms. Finishing MSc Artificial Intelligence at THWS (grade 2.1, thesis completion end of March 2027) while researching evidence-grounded launch-risk forecasting at BMW Group. ICDD 2026 Creativity Award recipient, BMW Data Analytics Hackathon winner, and Google Tunix Hackathon Top 3 finisher (available from April 2027 for full-time AI/ML roles in Munich and the EU).}
+
+\section*{Work Experience}
+\textbf{BMW Group AG, Munich}, Master Thesis Researcher (Full-time, Multi-Agent Pre-Launch Defect Prevention) \hfill \textit{10/2026 to 03/2027 (exp.)}
+\begin{itemize}\small
+  \item Jointly supervised by BMW Group and THWS, in collaboration with CAIRO.thws; designing an evidence-grounded multi-agent orchestration system on a temporal Neo4j knowledge graph (projects, parts, suppliers, defects) where agents must cite evidence, cross-verify claims, separate BMW-grounded facts from general model knowledge, and abstain under weak evidence.
+  \item Comparing hybrid multi-agent retrieval against numerical risk predictors and rule-based agents on held-out past vehicle launches and Lessons Learned via temporal backtesting and human expert review, testing when multi-agent orchestration beats a single agent.
+\end{itemize}
+
+\textbf{BMW Group AG, Munich}, AI Engineer (Internship, Quality Management) \hfill \textit{03/2026 to 09/2026}
+\begin{itemize}\small
+  \item Built a tool-calling multi-agent retrieval system (Claude Sonnet, GPT-4.1, BMW internal GAIA) over a 10M+ node Neo4j graph (parts, suppliers, plants, defects, corrective measures) surfacing root causes and proven fixes for plant managers in under 30s, with defined fallbacks for ``nothing found'' and ``stuck''.
+  \item Evaluated agent quality rigorously with LLM-as-judge, human expert review, and path-level factuality checks; developed performant Cypher query functions and Palantir Foundry text-analytics/ML pipelines, including TF-IDF clustering of supplier complaints and defect reports at about 96\% F1.
+  \item Owned the self-hosted AWS/Kubernetes platform build as sole technical contact (Docker, ArgoCD GitOps, Grafana, Hubble UI) integrated with BMW data lakes and knowledge graphs so a single git push builds and deploys; won the BMW Data Analytics Hackathon with an interdisciplinary team.
+  \item Built a React application for real-time risk analysis and agent tool front-ends, plus an Oracle APEX EFQM self-assessment app adopted by 8 department heads and a VP; validated use cases with management up to Senior Vice President level.
+\end{itemize}
+
+\textbf{Julius-Maximilians-Universit\"at W\"urzburg}, Web Automation Engineer (HiWi, Work Study, EU EFRE DiReKT) \hfill \textit{01/2026 to 03/2026}
+\begin{itemize}\small
+  \item Reverse-engineered a LinkedIn data workflow and rebuilt it as an in-house n8n pipeline, eliminating paid third-party licensing costs (0 EUR ongoing).
+  \item Built and automated the project website pipeline (Strapi CMS to Hugo to Docker to GitLab CI/CD to Nginx) so every git push builds and deploys automatically.
+\end{itemize}
+
+\textbf{Compsoft Technologies Solutions Group Inc., Bengaluru, India}, Machine Learning Researcher (Internship, Hybrid) \hfill \textit{10/2023 to 12/2023}
+\begin{itemize}\small
+  \item Built a Python OCR-ingestion pipeline processing about 5,000+ records per run with clean CSV export; benchmarked 6 OCR engines across 8 document types on accuracy and throughput and delivered a ranked recommendation.
+  \item Executed 75 end-to-end tests on an automated parking system, identified 12 critical defects, and proposed fixes that improved reliability by 25\%.
+\end{itemize}
+
+\section*{Projects, Publications and Competitions}
+\begin{itemize}\small
+  % Tier 1: Flagship / Most Relevant to Agents, Evaluation, Forecasting & CV
+  \item \textbf{H. pylori Detection in Veterinary Biopsy (Laboklin / THWS / CAIRO.thws, 10/2025 to 04/2026):} Active-learning YOLOv8 + Faster R-CNN pipeline (with 2 teammates; domain-expert review from Laboklin; academic supervision at THWS) for 2 to 5\,$\mu$m bacteria across 100,000+ patches / 150K$\times$60K (about 9B-pixel) WSIs. QuPath glandular-epithelium hotspot extraction cut search space by 60\%; 3-iteration active learning with hard negatives (ink artifacts, tissue folds, debris) grew the dataset from 1,153 to 6,317 (+448\%), surfaced 1,456 missed bacteria, and raised Impact Precision (expert-confirmed / total AI predictions) from 29.6\% to 79.3\%. Threshold-0.75 Faster R-CNN cut review from about 30\,min to under 1\,min (about 362 flagged regions vs.\ about 120k patches). Won the Creativity Award at ICDD 2026 (Sibiu, Romania).
+  \item \textbf{Viktor LLM Router (European Hackathon League, TUM.ai, 08/2026):} Built an explainable, offline LLM router in 24h with a 5-person team for Viktor.com's challenge (about 40\% cost reduction on held-out evaluation). Extended post-hackathon with semantic TF-IDF + execution metadata inside a Gradient Boosted Classifier (RouteLLM/HybridLLM inspired), achieving 60\%+ token cost savings (\href{https://lnkd.in/eMUQn4X6}{repo 1}, \href{https://lnkd.in/erJaSxsk}{repo 2}).
+  \item \textbf{Google Tunix Hackathon, Reasoning with Small Language Models (THWS / Kaggle, 12/2025 to 01/2026):} Top 3 of 400+ participants (with 3 teammates; academic supervision at THWS). Replaced RLHF's 4B+ actor-critic overhead with GRPO on single-TPU constraints to train Gemma 2B (71.3\% GSM8K accuracy; 54 to 71\% across runs), added 1:1 Active Review against catastrophic forgetting, and applied 5-temperature (0.2 to 1.0) consensus voting (+8.3\% lift; \href{https://lnkd.in/eC5mZhCm}{writeup}, \href{https://lnkd.in/ebcMZeGE}{video}).
+  \item \textbf{CAIRA: RAG-Powered THWS Student Mentor (CAIRO.thws, 11/2025 to 01/2026):} Privacy-first bilingual (EN/DE) RAG pipeline (Qwen 2.5-1.5B / Qwen 1.5-7B, multilingual-e5-small, FAISS) over 50+ administrative PDFs using PyMuPDF + Tesseract OCR; vLLM behind FastAPI/Nginx + Gradio UI cut latency from 60\,s to under 5\,s (12$\times$ speedup; \href{https://lnkd.in/efN-qGUu}{repo}).
+  \item \textbf{BMW: Incidents to Lessons AI (11/2025):} Hybrid RAG system (FastAPI, SQLite vector search, Database + API retrieval, Docker Compose) structuring 1,000+ incident reports for semantic search, with context-aware defect analysis agent, React frontend, and Plotly/Power BI cross-department dashboard (with 4 teammates).
+
+  % Tier 2: Supporting CV, RL, Probabilistic Modeling & Earlier Engineering (keep as 1-liners on 1-page CVs)
+  \item \textbf{Applied Computer Vision, Explainable Medical AI and Edge Optimization (THWS, 11/2025 to 12/2025):} Fine-tuned ResNet50 for pneumonia detection (94\% recall, 87\% accuracy, Grad-CAM + LIME); pruned MobileNetV2 via iterative Taylor pruning (50\% sparsity, 95.2\% accuracy, 8.9\,MB to 6.1\,MB / -31\%, about 60\,ms via TensorRT, 10+ FPS; with 2 teammates; \href{https://lnkd.in/ehPJ8Jqn}{repo}).
+  \item \textbf{Waterfowl Detection in UAV Thermal/RGB Imagery (THWS, 10/2025 to 11/2025):} YOLOv8 early-fusion detector aligning 512$\times$640 thermal heatmaps with 3000$\times$4000 RGB frames for 7$\times$7\,px targets; 90.5\% thermal mAP50 and 91.8\% fused precision (with 2 teammates).
+  \item \textbf{Variational Autoencoder (VAE) from Scratch (THWS, 02/2026 to 03/2026):} Implemented probabilistic VAE capturing reconstruction loss and KL divergence in latent space for face generation (with 2 teammates; \href{https://lnkd.in/eHuykt35}{repo}).
+  \item \textbf{Blackjack as a Testbed for Reinforcement Learning (THWS, 03/2025 to 08/2025):} Monte Carlo, Q-Learning, and Double Q-Learning across 100K to 5M simulated hands (card counting, 2 rule variations, 0 to 4\% house edge); raised natural Blackjack win rate from 42.29\% to 42.75\% (+0.46 pp / 1\%+ relative lift).
+  \item \textbf{Multiple Particle Filter Realization (THWS, 03/2025 to 08/2025):} Kinematics trajectory simulation of N balls estimated with 200 to 8,000 particles under sensor dropouts up to 0.3\,s (with 1 teammate).
+  \item \textbf{Insights4You (09/2024 to 11/2024):} NLP pipelines supporting 10 prompt types with on-demand analytics/visuals in under 3\,s.
+  \item \textbf{Fast Prediction of Criminal Suspects / Urban Safety Ensemble (BMSIT Thesis, 07/2023 to 06/2024):} Ensemble ML framework (k-NN, Random Forest, Extra Trees) achieving 96\% precision and 97\% F1 (+4\% vs.\ baseline; 93.5\% accuracy on socio-economic imbalance analysis).
+  \item \textbf{Automated Parking System using ML (10/2023 to 11/2023):} OCR + NumPy/SciPy cleaning pipeline; 10$\times$ faster entry, 70\% fewer errors, 85\% fewer inconsistencies, +40\% data quality score.
+\end{itemize}
+
+\section*{Technical Skills}
+{\small
+\textbf{GenAI and Agents:} Multi-Agent Orchestration, GraphRAG, Tool Calling, RAG, Hybrid Retrieval, vLLM, LoRA, GRPO, FAISS, LLM-as-Judge, Factuality Evaluation\\
+\textbf{ML, CV and NLP:} PyTorch, TensorFlow, scikit-learn, YOLOv8, Faster R-CNN, ResNet50, MobileNetV2, TensorRT, Grad-CAM, LIME, QuPath, TF-IDF, PyMuPDF, Tesseract OCR, OpenCV\\
+\textbf{Infra, Data and Apps:} AWS, Kubernetes, Docker, ArgoCD (GitOps), GitLab CI/CD, Grafana, Hubble UI, Neo4j (Cypher), SQL, NoSQL, Palantir Foundry, n8n, FastAPI, Nginx, React, Oracle APEX, Plotly, Power BI, Tableau, Python, C++, Java; Microsoft Copilot in daily use
+}
+
+\section*{Education, Languages, Hackathon and Certifications}
+{\small
+\textbf{MSc Artificial Intelligence}, THWS W\"urzburg-Schweinfurt \hfill \textit{03/2025 to 03/2027 (exp.)}, Grade: 2.1 (German scale; thesis: multi-agent pre-launch defect prevention)\\
+\textbf{BE Computer Science and Engineering}, BMSIT Bengaluru \hfill \textit{12/2020 to 07/2024}, Grade: 1.8 (8.4 CGPA; thesis: ensemble suspect prediction)\\
+\textbf{Hackathons and Awards:} ICDD 2026 Creativity Award; BMW Data Analytics Hackathon Winner; Google Tunix Hackathon Top 3 (400+); THWS HR / CAIRO.thws Hackathon (BMW Quality Management track)\\
+\textbf{Languages:} English C1 (IELTS 8.0), German B1 (B2 in progress), Hindi (Fluent)\\
+\textbf{Certificates:} Complete Data Science Bootcamp (Udemy), Computer Network Foundation (Udemy), GenAI / UiPath Document Understanding (LinkedIn), NoSQL Database (Great Learning)
+}
+
+\end{document}

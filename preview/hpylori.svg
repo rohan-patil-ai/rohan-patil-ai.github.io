@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" width="840" height="400">
+  <rect width="840" height="400" fill="#0a0a0a"/>
+  <rect x="2" y="2" width="836" height="396" fill="none" stroke="#ccff00" stroke-width="2" rx="16"/>
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0L0 0 0 36" fill="none" stroke="#ccff00" opacity=".1" stroke-width=".5"/></pattern>
+    <pattern id="patches" x="56" y="104" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="24" height="24" rx="3" fill="#0f0f0f" stroke="rgba(240,240,240,.14)" stroke-width="1"/></pattern>
+  </defs>
+  <rect x="24" y="24" width="812" height="352" fill="url(#grid)"/>
+  <text x="40" y="62" font-family="'Space Grotesk',system-ui,sans-serif" font-size="11" fill="#ccff00" letter-spacing=".12em">MACHINE VISION / PATHOLOGY</text>
+
+  <rect x="44" y="88" width="400" height="230" rx="10" fill="#111" stroke="rgba(240,240,240,.15)" stroke-width="1"/>
+  <rect x="56" y="104" width="376" height="174" fill="url(#patches)"/>
+  <rect x="116" y="134" width="60" height="60" fill="#ccff00" opacity=".1"/>
+  <rect x="236" y="164" width="60" height="60" fill="#ccff00" opacity=".1"/>
+  <rect x="326" y="134" width="60" height="60" fill="none" stroke="#ccff00" stroke-width="1.6"/>
+  <circle cx="356" cy="164" r="7" fill="#ccff00"/>
+  <rect x="146" y="164" width="60" height="60" fill="none" stroke="#ccff00" stroke-width="1.6"/>
+  <circle cx="176" cy="194" r="6" fill="#ccff00"/>
+  <rect x="266" y="104" width="60" height="60" fill="none" stroke="#ccff00" stroke-width="1.6"/>
+  <circle cx="296" cy="134" r="7" fill="#ccff00"/>
+  <text x="56" y="300" font-family="monospace" font-size="10" fill="rgba(240,240,240,.55)">150K×60K px WSI · 100,000+ patches · hotspots −60%</text>
+
+  <rect x="468" y="88" width="332" height="230" rx="10" fill="#111" stroke="rgba(240,240,240,.15)" stroke-width="1"/>
+  <text x="492" y="118" font-family="monospace" font-size="11" fill="#ccff00">EXPERT-CONFIRMED IMPACT PRECISION</text>
+  <text x="492" y="148" font-family="monospace" font-size="10" fill="rgba(240,240,240,.45)">ROUND 1</text>
+  <rect x="552" y="138" width="200" height="16" rx="4" fill="#ccff00" opacity=".18"/>
+  <rect x="552" y="138" width="59" height="16" rx="4" fill="#ccff00" opacity=".8"/>
+  <text x="620" y="150" font-family="monospace" font-size="10" fill="#ccff00">29.6%</text>
+  <text x="492" y="186" font-family="monospace" font-size="10" fill="rgba(240,240,240,.45)">ROUND 3</text>
+  <rect x="552" y="176" width="200" height="16" rx="4" fill="#ccff00" opacity=".18"/>
+  <rect x="552" y="176" width="159" height="16" rx="4" fill="#ccff00"/>
+  <text x="720" y="188" font-family="monospace" font-size="10" fill="#ccff00">79.3%</text>
+  <path d="M492 226 H776" stroke="rgba(240,240,240,.12)" stroke-width="1"/>
+  <text x="492" y="252" font-family="monospace" font-size="10" fill="rgba(240,240,240,.55)">1,153 → 6,317 patches (+448%)</text>
+  <text x="492" y="274" font-family="monospace" font-size="10" fill="rgba(240,240,240,.55)">1,456 missed bacteria surfaced</text>
+  <text x="492" y="296" font-family="monospace" font-size="10" fill="rgba(240,240,240,.55)">review: ~30 min → under 1 min</text>
+
+  <text x="40" y="358" font-family="'Space Grotesk',system-ui,sans-serif" font-size="11" fill="rgba(240,240,240,.55)">H.PYLORI · YOLOV8 + FASTER R-CNN · QUPATH · ICDD 2026 CREATIVITY AWARD</text>
+</svg>

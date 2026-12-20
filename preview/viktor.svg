@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" width="840" height="520">
+  <rect width="840" height="520" fill="#0a0a0a"/>
+  <rect x="2" y="2" width="836" height="516" fill="none" stroke="#ccff00" stroke-width="2" rx="16"/>
+  <defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0L0 0 0 36" fill="none" stroke="#ccff00" opacity=".1" stroke-width=".5"/></pattern></defs>
+  <rect x="24" y="24" width="812" height="472" fill="url(#grid)"/>
+  <text x="40" y="64" font-family="'Space Grotesk',system-ui,sans-serif" font-size="11" fill="#ccff00" letter-spacing=".12em" text-transform="uppercase">LLM ROUTING / COST OPTIMIZATION</text>
+  <rect x="350" y="90" width="140" height="52" rx="10" fill="#111" stroke="#ccff00" stroke-width="1.5"/>
+  <text x="420" y="122" font-family="monospace" font-size="12" fill="#ccff00" text-anchor="middle">QUERY</text>
+  <path d="M420 142 L240 250" stroke="#ccff00" stroke-width="1.5" opacity=".6"/>
+  <path d="M420 142 L600 250" stroke="#ccff00" stroke-width="1.5" opacity=".6"/>
+  <rect x="140" y="250" width="200" height="120" rx="10" fill="#111" stroke="#ccff00" stroke-width="1.5"/>
+  <text x="240" y="288" font-family="monospace" font-size="12" fill="#ccff00" text-anchor="middle">SMALL MODEL</text>
+  <text x="240" y="316" font-family="monospace" font-size="11" fill="rgba(240,240,240,.55)" text-anchor="middle">7B · FAST</text>
+  <rect x="500" y="250" width="200" height="120" rx="10" fill="#111" stroke="#ccff00" stroke-width="1.5" opacity=".7"/>
+  <text x="600" y="288" font-family="monospace" font-size="12" fill="rgba(240,240,240,.85)" text-anchor="middle">LARGE MODEL</text>
+  <text x="600" y="316" font-family="monospace" font-size="11" fill="rgba(240,240,240,.55)" text-anchor="middle">70B · DEEP · RARE</text>
+  <rect x="330" y="410" width="180" height="40" rx="20" fill="#ccff00"/>
+  <text x="420" y="435" font-family="monospace" font-size="13" fill="#0a0a0a" font-weight="bold" text-anchor="middle">−60% COST</text>
+  <text x="40" y="490" font-family="'Space Grotesk',system-ui,sans-serif" font-size="11" fill="rgba(240,240,240,.55)">ROUTE BY COMPLEXITY · TUM.AI x VIKTOR.COM · 24H BUILD</text>
+</svg>

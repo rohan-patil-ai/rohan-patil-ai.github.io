@@ -4,8 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#050505">
-    <meta name="description" content="Portfolio of Rohan Sanjay Patil — AI Engineer at BMW Group.">
+    <meta name="description" content="Portfolio of Rohan Sanjay Patil — AI Engineer at BMW Group. Multi-agent systems, GraphRAG, evaluation and MLOps.">
     <title>Rohan Sanjay Patil | AI Engineer</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='700' text-anchor='middle' fill='%23ccff00'%3ER%3C/text%3E%3C/svg%3E">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Rohan Sanjay Patil | AI Engineer">
+    <meta property="og:description" content="AI Engineer at BMW Group. Multi-agent systems, GraphRAG over 10M+ Neo4j nodes, active learning for whole-slide pathology, vLLM and GitOps MLOps.">
+    <meta property="og:url" content="https://rohan-patil-ai.github.io/">
+    <meta property="og:image" content="https://rohan-patil-ai.github.io/preview/bmw-cairo.png">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -24,7 +31,10 @@
             <a href="#skills">Skills</a>
             <a href="#contact">Contact</a>
         </nav>
-        <a class="header-status" href="mailto:rohanpatilrsp@gmail.com"><i></i> Open to conversations</a>
+        <div class="header-actions">
+            <a class="header-status" href="mailto:rohanpatilrsp@gmail.com"><i></i> Available 04/2027</a>
+            <button class="mode-toggle" id="graph-toggle" type="button" aria-pressed="false">Graph view</button>
+        </div>
     </header>
 
     <main id="top">
@@ -48,15 +58,15 @@
             <div class="timeline">
                 <div class="timeline-track" aria-hidden="true"><span></span></div>
 
-                <article class="project timeline-item reveal" data-project="hpylori" tabindex="0">
+                <article class="project timeline-item reveal" data-project="hpylori">
                     <div class="milestone"><span>01</span></div>
                     <div class="project-card">
                         <div class="project-copy">
                             <p class="project-index">MASTER'S PROJECT / COMPUTER VISION</p>
                             <h3>Teaching AI to find<br><em>cancer-causing bacteria</em> in microscope slides.</h3>
-                            <p class="project-description">Deep learning pipeline detecting H. pylori in whole slide pathology images. Active learning improved accuracy from 30% to 80%, discovered 1,000+ missed annotations.</p>
-                            <div class="project-meta"><span>30% → 80% accuracy</span><span>1,000+ annotations</span><span>ICDD 2026</span></div>
-                            <div class="project-stack">Stack: YOLOv8 · R-CNN · QuPath · Active Learning</div>
+                            <p class="project-description">Active-learning YOLOv8 + Faster R-CNN pipeline for 2–5 µm bacteria across 100k+ patches of 150K×60K px slides. Expert-confirmed precision went 29.6% → 79.3%, review dropped from ~30 min to under 1 min.</p>
+                            <div class="project-meta"><span>29.6% → 79.3% precision</span><span>1,456 missed bacteria</span><span>ICDD 2026 award</span></div>
+                            <div class="project-stack">Stack: YOLOv8 · Faster R-CNN · QuPath · Active Learning · PyTorch</div>
                             <div class="project-links">
                                 <a href="https://github.com/hxrshx/pylori-bacteria-repo" target="_blank" rel="noreferrer">GitHub ↗</a>
                                 <button class="text-button" type="button">View case study <span>↗</span></button>
@@ -66,15 +76,15 @@
                     </div>
                 </article>
 
-                <article class="project timeline-item reveal project-reverse" data-project="bmw-cairo" tabindex="0">
+                <article class="project timeline-item reveal project-reverse" data-project="bmw-cairo">
                     <div class="milestone"><span>02</span></div>
                     <div class="project-card">
                         <div class="project-copy">
                             <p class="project-index">BMW CAIRO HACKATHON</p>
                             <h3>AI that learns<br><em>from every defect</em> at the plant.</h3>
-                            <p class="project-description">Hybrid RAG capturing quality incidents and generating AI insights. Incident reporting, multi-source solution search, department analytics.</p>
-                            <div class="project-meta"><span>GPT-4o</span><span>SQLite Vector</span><span>FastAPI + React</span></div>
-                            <div class="project-stack">Stack: GPT-4o · SQLite Vector Search · FastAPI · React 18</div>
+                            <p class="project-description">Hybrid RAG that structures 1,000+ quality incident reports for semantic search — incident capture, multi-source retrieval and a defect-analysis agent, built with 4 teammates.</p>
+                            <div class="project-meta"><span>1,000+ incidents</span><span>Hybrid RAG</span><span>FastAPI + React</span></div>
+                            <div class="project-stack">Stack: GPT-4o · SQLite Vector Search · FastAPI · React 18 · Docker</div>
                             <div class="project-links">
                                 <a href="https://github.com/rohan-patil-ai/BMW-Incidents-to-Lessons-AI" target="_blank" rel="noreferrer">GitHub ↗</a>
                                 <button class="text-button" type="button">View case study <span>↗</span></button>
@@ -84,15 +94,15 @@
                     </div>
                 </article>
 
-                <article class="project timeline-item reveal" data-project="viktor" tabindex="0">
+                <article class="project timeline-item reveal" data-project="viktor">
                     <div class="milestone"><span>03</span></div>
                     <div class="project-card">
                         <div class="project-copy">
                             <p class="project-index">TUM.AI x VIKTOR.COM / EHL HACKATHON</p>
                             <h3>One question.<br><em>Right model.</em> Lower cost.</h3>
-                            <p class="project-description">Explainable LLM router for Viktor.com. Predicts query complexity, routes to smallest capable model. 60%+ cost savings.</p>
+                            <p class="project-description">Explainable, offline LLM router built in 24h with a 5-person team. Semantic TF-IDF features plus execution metadata inside a gradient boosted classifier: 60%+ token cost saved.</p>
                             <div class="project-meta"><span>−40% baseline</span><span>−60%+ extended</span><span>24h build</span></div>
-                            <div class="project-stack">Stack: RouteLLM · TF-IDF · Gradient Boosted Classifier</div>
+                            <div class="project-stack">Stack: RouteLLM · HybridLLM · TF-IDF · Gradient Boosted Classifier</div>
                             <div class="project-links">
                                 <a href="https://github.com/rohan-patil-ai" target="_blank" rel="noreferrer">GitHub ↗</a>
                                 <button class="text-button" type="button">View case study <span>↗</span></button>
@@ -102,14 +112,14 @@
                     </div>
                 </article>
 
-                <article class="project timeline-item reveal project-reverse" data-project="tunix" tabindex="0">
+                <article class="project timeline-item reveal project-reverse" data-project="tunix">
                     <div class="milestone"><span>04</span></div>
                     <div class="project-card">
                         <div class="project-copy">
                             <p class="project-index">GOOGLE TUNIX / TOP 3 MEDAL</p>
                             <h3>Small model.<br><em>Serious</em> reasoning.</h3>
-                            <p class="project-description">GRPO fine-tuning for Gemma 2B on GSM8K math. Active review reduces catastrophic forgetting. Top 3 / 400+.</p>
-                            <div class="project-meta"><span>71.3% GSM8K</span><span>Top 3</span><span>8−11% lift</span></div>
+                            <p class="project-description">GRPO fine-tuning of Gemma 2B on a single TPU reached 71.3% on GSM8K. A 1:1 Active Review buffer fights catastrophic forgetting; 5-temperature consensus voting adds +8.3% for free. Top 3 of 400+.</p>
+                            <div class="project-meta"><span>71.3% GSM8K</span><span>Top 3 / 400+</span><span>+8.3% consensus</span></div>
                             <div class="project-stack">Stack: Gemma 2B · GRPO · PEFT · LoRA</div>
                             <div class="project-links">
                                 <a href="https://github.com/rohan-patil-ai/Google-Tunix-Hackathon" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -120,15 +130,15 @@
                     </div>
                 </article>
 
-                <article class="project timeline-item reveal" data-project="caira" tabindex="0">
+                <article class="project timeline-item reveal" data-project="caira">
                     <div class="milestone"><span>05</span></div>
                     <div class="project-card">
                         <div class="project-copy">
-                            <p class="project-index">THWS / ON-PREMISE RAG</p>
+                            <p class="project-index">CAIRO.THWS / ON-PREMISE RAG</p>
                             <h3>AI mentor for<br><em>incoming students.</em></h3>
-                            <p class="project-description">Privacy-first RAG chatbot for THWS international students. Bilingual, on-premise, 12× faster inference.</p>
-                            <div class="project-meta"><span>12× faster</span><span>EN + DE</span><span>On-premise</span></div>
-                            <div class="project-stack">Stack: Qwen 1.5-7B · vLLM · FastAPI · Docker</div>
+                            <p class="project-description">Privacy-first bilingual RAG over 50+ administrative PDFs (PyMuPDF + Tesseract OCR, multilingual-e5-small, FAISS). Moving to vLLM behind FastAPI/Nginx cut latency from 60 s to under 5 s.</p>
+                            <div class="project-meta"><span>60s → &lt;5s</span><span>EN + DE</span><span>On-premise</span></div>
+                            <div class="project-stack">Stack: Qwen 2.5-1.5B / Qwen 1.5-7B · vLLM · FAISS · FastAPI · Docker</div>
                             <div class="project-links">
                                 <a href="https://github.com/rohan-patil-ai" target="_blank" rel="noreferrer">GitHub ↗</a>
                                 <button class="text-button" type="button">View case study <span>↗</span></button>
@@ -138,14 +148,14 @@
                     </div>
                 </article>
 
-                <article class="project timeline-item reveal project-reverse" data-project="blackjack" tabindex="0">
+                <article class="project timeline-item reveal project-reverse" data-project="blackjack">
                     <div class="milestone"><span>06</span></div>
                     <div class="project-card">
                         <div class="project-copy">
                             <p class="project-index">REINFORCEMENT LEARNING</p>
                             <h3>Teaching an agent<br>to <em>play the odds.</em></h3>
-                            <p class="project-description">Q-learning agent learns optimal blackjack policy. Monte Carlo, Double Q-Learning under realistic conditions.</p>
-                            <div class="project-meta"><span>Q-table</span><span>Monte Carlo</span><span>Double Q</span></div>
+                            <p class="project-description">Monte Carlo, Q-Learning and Double Q-Learning across 100K to 5M simulated hands with card counting and two rule variations — natural Blackjack win rate rose 42.29% → 42.75%.</p>
+                            <div class="project-meta"><span>42.29% → 42.75%</span><span>100K–5M hands</span><span>Double Q</span></div>
                             <div class="project-stack">Stack: Python · NumPy · OpenAI Gym</div>
                             <div class="project-links">
                                 <a href="https://github.com/rohan-patil-ai/Blackjack21" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -155,6 +165,57 @@
                         <div class="visual-frame"><canvas id="canvas-blackjack" width="620" height="420" aria-label="RL curve"></canvas><span class="frame-label">Q-LEARNING / RL</span></div>
                     </div>
                 </article>
+            </div>
+
+            <div class="more-projects reveal">
+                <p class="eyebrow">MORE PROJECTS</p>
+                <div class="more-grid">
+                    <article class="more-card project" data-project="edge-cv">
+                        <span class="more-meta">THWS · 11–12/2025</span>
+                        <h3>Explainable medical AI &amp; edge optimisation</h3>
+                        <p>ResNet50 pneumonia detection (94% recall, 87% accuracy, Grad-CAM + LIME). Taylor-pruned MobileNetV2 at 50% sparsity: 95.2% accuracy, 8.9 MB → 6.1 MB, ~60 ms via TensorRT, 10+ FPS.</p>
+                        <div class="job-stack">PyTorch · ResNet50 · MobileNetV2 · TensorRT · Grad-CAM · LIME</div>
+                        <button class="text-button" type="button">View case study <span>↗</span></button>
+                    </article>
+                    <article class="more-card project" data-project="waterfowl">
+                        <span class="more-meta">THWS · 10–11/2025</span>
+                        <h3>Waterfowl detection in UAV thermal/RGB imagery</h3>
+                        <p>YOLOv8 early-fusion detector aligning 512×640 thermal heatmaps with 3000×4000 RGB frames for 7×7 px targets: 90.5% thermal mAP50, 91.8% fused precision.</p>
+                        <div class="job-stack">YOLOv8 · PyTorch · OpenCV</div>
+                        <button class="text-button" type="button">View case study <span>↗</span></button>
+                    </article>
+                    <article class="more-card">
+                        <span class="more-meta">THWS · 02–03/2026</span>
+                        <h3>Variational Autoencoder from scratch</h3>
+                        <p>Probabilistic VAE with reconstruction loss and KL divergence in latent space, trained for face generation.</p>
+                        <div class="job-stack">PyTorch · Probabilistic ML</div>
+                    </article>
+                    <article class="more-card">
+                        <span class="more-meta">THWS · 03–08/2025</span>
+                        <h3>Multiple particle filter realisation</h3>
+                        <p>Kinematics trajectory simulation of N balls estimated with 200 to 8,000 particles under sensor dropouts up to 0.3 s.</p>
+                        <div class="job-stack">Python · NumPy · State Estimation</div>
+                    </article>
+                    <article class="more-card project" data-project="bmsit">
+                        <span class="more-meta">BMSIT THESIS · 07/2023–06/2024</span>
+                        <h3>Fast prediction of criminal suspects</h3>
+                        <p>Ensemble ML framework (k-NN, Random Forest, Extra Trees): 96% precision, 97% F1 (+4% vs. baseline), 93.5% accuracy on socio-economic imbalance analysis.</p>
+                        <div class="job-stack">Python · scikit-learn · Pandas</div>
+                        <button class="text-button" type="button">View case study <span>↗</span></button>
+                    </article>
+                    <article class="more-card">
+                        <span class="more-meta">COMPSoFT · 10–11/2023</span>
+                        <h3>Automated parking system using ML</h3>
+                        <p>OCR + NumPy/SciPy cleaning pipeline: 10× faster entry, 70% fewer errors, 85% fewer inconsistencies, +40% data quality score.</p>
+                        <div class="job-stack">Python · OCR · OpenCV · NumPy</div>
+                    </article>
+                    <article class="more-card">
+                        <span class="more-meta">INSIGHTS4YOU · 09–11/2024</span>
+                        <h3>Insights4You analytics assistant</h3>
+                        <p>NLP pipelines supporting 10 prompt types with on-demand analytics and visuals in under 3 s.</p>
+                        <div class="job-stack">Python · NLP · Data Visualisation</div>
+                    </article>
+                </div>
             </div>
 
             <div class="github-cta reveal">
@@ -168,30 +229,30 @@
                 <article class="job-card job-group reveal" data-group="BMW">
                     <div class="job-company-head">
                         <span class="job-company-badge">BMW GROUP AG · MUNICH</span>
-                        <span class="job-period">03/2026 – Present</span>
+                        <span class="job-period">03/2026 – 03/2027 (exp.)</span>
                     </div>
                     <div class="job-role-list">
                         <div class="job-role current">
-                            <div class="job-role-row"><span class="job-period">10/2026 – Present</span><h3>Master's Thesis Student</h3></div>
-                            <p class="job-description">Master's thesis on applied AI systems for production data and knowledge retrieval — continuing internship research as a sponsored thesis project at BMW Group.</p>
-                            <div class="job-stack">Applied AI · Knowledge Retrieval · Graph Data</div>
+                            <div class="job-role-row"><span class="job-period">10/2026 – 03/2027 (exp.)</span><h3>Master Thesis Researcher</h3></div>
+                            <p class="job-description">Evidence-grounded multi-agent orchestration on a temporal Neo4j graph (projects, parts, suppliers, defects) with CAIRO.thws: agents cite evidence, cross-verify claims, separate BMW facts from model knowledge and abstain on weak evidence. Temporal backtesting on held-out launches against numerical risk predictors and rule-based agents.</p>
+                            <div class="job-stack">Multi-Agent Orchestration · Neo4j · GraphRAG · Evaluation</div>
                         </div>
                         <div class="job-promotion"><span>INTERN → THESIS</span></div>
                         <div class="job-role">
                             <div class="job-role-row"><span class="job-period">03/2026 – 09/2026</span><h3>AI Engineer Intern</h3></div>
-                            <p class="job-description">Engineered GraphDB-based multi-agent retrieval on Neo4j (10M+ nodes). Built TF-IDF clustering at ~96% F1 grouping defects and supplier complaints. Migrated internal tooling from Palantir to self-hosted Kubernetes.</p>
-                            <div class="job-stack">Neo4j · TF-IDF · Kubernetes · ArgoCD · Docker</div>
+                            <p class="job-description">Tool-calling multi-agent retrieval (Claude Sonnet, GPT-4.1, BMW GAIA) over a 10M+ node Neo4j graph, root causes and proven fixes in under 30 s. Evaluated with LLM-as-judge, expert review and path-level factuality checks. Owned a self-hosted AWS/Kubernetes platform (ArgoCD GitOps, Grafana) — one git push to deploy — plus a React risk app and an Oracle APEX app adopted by 8 department heads and a VP. Won the BMW Data Analytics Hackathon.</p>
+                            <div class="job-stack">Neo4j · Cypher · Multi-Agent · Kubernetes · ArgoCD · Palantir Foundry · React</div>
                         </div>
                     </div>
                 </article>
                 <article class="job-card reveal">
-                    <div class="job-header"><span class="job-period">01/2026 – 02/2026</span><h3>Web Automation Engineer</h3><p class="job-company">Julius Maximilians Universität Würzburg</p></div>
-                    <p class="job-description">Reverse-engineered LinkedIn API for n8n workflow. ETL pipeline: CMS → Hugo → Docker → GitLab CI/CD → Nginx.</p>
-                    <div class="job-stack">n8n · Python · Docker · Hugo · GitLab CI/CD</div>
+                    <div class="job-header"><span class="job-period">01/2026 – 03/2026</span><h3>Web Automation Engineer (HiWi)</h3><p class="job-company">Julius-Maximilians-Universität Würzburg · EU EFRE DiReKT</p></div>
+                    <p class="job-description">Reverse-engineered a LinkedIn data workflow and rebuilt it as an in-house n8n pipeline (0 EUR licensing). Automated the project site: Strapi CMS → Hugo → Docker → GitLab CI/CD → Nginx.</p>
+                    <div class="job-stack">n8n · Python · Strapi · Hugo · Docker · GitLab CI/CD · Nginx</div>
                 </article>
                 <article class="job-card reveal">
-                    <div class="job-header"><span class="job-period">10/2023 – 12/2023</span><h3>ML & Research Intern</h3><p class="job-company">Compsoft Technologies · India</p></div>
-                    <p class="job-description">Benchmarked 6 OCR engines. Python pipeline processing 5,000+ records/run. Identified 12 critical defects in parking system.</p>
+                    <div class="job-header"><span class="job-period">10/2023 – 12/2023</span><h3>Machine Learning Researcher (Internship)</h3><p class="job-company">Compsoft Technologies · Bengaluru, India</p></div>
+                    <p class="job-description">Python OCR-ingestion pipeline at ~5,000+ records/run; benchmarked 6 OCR engines across 8 document types. Ran 75 end-to-end tests on an automated parking system, found 12 critical defects and improved reliability by 25%.</p>
                     <div class="job-stack">Python · OCR · OpenCV · Pandas</div>
                 </article>
             </div>
@@ -202,20 +263,20 @@
                 <p class="intro-copy">A connected toolkit: models, retrieval, serving, and infrastructure working as one system.</p></div>
             <div class="skills-grid reveal">
                 <div class="skill-group">
-                    <h3>MODELS &amp; LLM</h3>
-                    <div class="skill-cloud"><span class="skill-pill">RAG</span><span class="skill-pill">Fine-tuning (LoRA, GRPO)</span><span class="skill-pill">LLM Routing</span><span class="skill-pill">Active Learning</span><span class="skill-pill">Prompt Engineering</span></div>
+                    <h3>GENAI &amp; AGENTS</h3>
+                    <div class="skill-cloud"><span class="skill-pill">Multi-Agent Orchestration</span><span class="skill-pill">GraphRAG</span><span class="skill-pill">Tool Calling</span><span class="skill-pill">RAG</span><span class="skill-pill">Hybrid Retrieval</span><span class="skill-pill">vLLM</span><span class="skill-pill">LoRA</span><span class="skill-pill">GRPO</span><span class="skill-pill">FAISS</span><span class="skill-pill">LLM-as-Judge</span><span class="skill-pill">Factuality Evaluation</span></div>
                 </div>
                 <div class="skill-group">
-                    <h3>RETRIEVAL &amp; DATA</h3>
-                    <div class="skill-cloud"><span class="skill-pill">Neo4j Graph Retrieval</span><span class="skill-pill">FAISS</span><span class="skill-pill">SQLite Vector Search</span><span class="skill-pill">TF-IDF</span><span class="skill-pill">SQL</span></div>
+                    <h3>ML, CV &amp; NLP</h3>
+                    <div class="skill-cloud"><span class="skill-pill">PyTorch</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">scikit-learn</span><span class="skill-pill">YOLOv8</span><span class="skill-pill">Faster R-CNN</span><span class="skill-pill">ResNet50</span><span class="skill-pill">MobileNetV2</span><span class="skill-pill">TensorRT</span><span class="skill-pill">Grad-CAM</span><span class="skill-pill">LIME</span><span class="skill-pill">QuPath</span><span class="skill-pill">TF-IDF</span><span class="skill-pill">PyMuPDF</span><span class="skill-pill">Tesseract OCR</span><span class="skill-pill">OpenCV</span><span class="skill-pill">Active Learning</span></div>
                 </div>
                 <div class="skill-group">
-                    <h3>DEPLOY &amp; ML-OPS</h3>
-                    <div class="skill-cloud"><span class="skill-pill">Kubernetes</span><span class="skill-pill">Docker</span><span class="skill-pill">ArgoCD</span><span class="skill-pill">CI/CD (GitOps)</span><span class="skill-pill">vLLM</span><span class="skill-pill">FastAPI</span><span class="skill-pill">Nginx</span></div>
+                    <h3>INFRA, DATA &amp; APPS</h3>
+                    <div class="skill-cloud"><span class="skill-pill">AWS</span><span class="skill-pill">Kubernetes</span><span class="skill-pill">Docker</span><span class="skill-pill">ArgoCD (GitOps)</span><span class="skill-pill">GitLab CI/CD</span><span class="skill-pill">Grafana</span><span class="skill-pill">Hubble UI</span><span class="skill-pill">Neo4j (Cypher)</span><span class="skill-pill">SQL</span><span class="skill-pill">NoSQL</span><span class="skill-pill">Palantir Foundry</span><span class="skill-pill">n8n</span><span class="skill-pill">FastAPI</span><span class="skill-pill">Nginx</span><span class="skill-pill">React</span><span class="skill-pill">Oracle APEX</span><span class="skill-pill">Plotly</span><span class="skill-pill">Power BI</span><span class="skill-pill">Tableau</span></div>
                 </div>
                 <div class="skill-group">
-                    <h3>VISION &amp; CORE</h3>
-                    <div class="skill-cloud"><span class="skill-pill">PyTorch</span><span class="skill-pill">YOLOv8</span><span class="skill-pill">R-CNN</span><span class="skill-pill">OpenCV</span><span class="skill-pill">Python</span><span class="skill-pill">C++</span><span class="skill-pill">React · TypeScript</span></div>
+                    <h3>LANGUAGES &amp; CORE</h3>
+                    <div class="skill-cloud"><span class="skill-pill">Python</span><span class="skill-pill">C++</span><span class="skill-pill">Java</span><span class="skill-pill">SQL</span><span class="skill-pill">Microsoft Copilot (daily)</span></div>
                 </div>
             </div>
         </section>
@@ -223,17 +284,37 @@
         <section class="about section-shell" aria-labelledby="about-title">
             <div class="section-intro reveal"><p class="eyebrow">04 / CURRENTLY</p><h2 id="about-title">Still<br><em>learning.</em></h2></div>
             <div class="about-grid">
-                <div class="about-block reveal"><span class="about-label">EDUCATION</span><h3>MSc Artificial Intelligence</h3><p>Technische Hochschule Würzburg-Schweinfurt<br><small>2025 — expected 03/2027</small></p><hr><h3>BE Computer Science & Engineering</h3><p>BMS Institute of Technology<br><small>2020 — 2024</small></p></div>
-                <div class="about-block reveal"><span class="about-label">LANGUAGES</span><div class="language-row"><b>English</b><span>C1</span></div><div class="language-row"><b>German</b><span>B1 · B2 in progress</span></div><div class="language-row"><b>Hindi</b><span>Fluent</span></div></div>
+                <div class="about-block reveal"><span class="about-label">EDUCATION</span><h3>MSc Artificial Intelligence</h3><p>THWS Würzburg-Schweinfurt<br><small>03/2025 — 03/2027 (exp.) · grade 2.1 · thesis: multi-agent pre-launch defect prevention</small></p><hr><h3>BE Computer Science &amp; Engineering</h3><p>BMSIT Bengaluru<br><small>12/2020 — 07/2024 · 8.4 CGPA · thesis: ensemble suspect prediction</small></p></div>
+                <div class="about-block reveal"><span class="about-label">AWARDS</span><div class="language-row"><b>ICDD 2026</b><span>Creativity Award · Sibiu</span></div><div class="language-row"><b>BMW Data Analytics</b><span>Hackathon winner</span></div><div class="language-row"><b>Google Tunix</b><span>Top 3 of 400+</span></div><div class="language-row"><b>THWS HR / CAIRO</b><span>Hackathon · BMW QM track</span></div><p class="about-small"><small>Certificates: Data Science Bootcamp (Udemy) · Computer Network Foundation (Udemy) · GenAI / UiPath Document Understanding (LinkedIn) · NoSQL Database (Great Learning)</small></p></div>
+                <div class="about-block reveal"><span class="about-label">LANGUAGES</span><div class="language-row"><b>English</b><span>C1 · IELTS 8.0</span></div><div class="language-row"><b>German</b><span>B1 · B2 in progress</span></div><div class="language-row"><b>Hindi</b><span>Fluent</span></div></div>
             </div>
         </section>
 
         <section id="contact" class="contact section-shell" aria-labelledby="contact-title">
             <p class="eyebrow reveal">05 / NEXT</p>
             <h2 id="contact-title" class="contact-title reveal">Have an interesting idea?<br><em>Let's talk.</em></h2>
-            <div class="contact-bottom reveal"><a class="email-link" href="mailto:rohanpatilrsp@gmail.com">rohanpatilrsp@gmail.com <span>↗</span></a><div class="social-links"><a href="https://www.linkedin.com/in/rohan-patil18" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/rohan-patil-ai" target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
+            <p class="eyebrow reveal">Available from April 2027 for full-time AI/ML roles in Munich and the EU.</p>
+            <div class="contact-bottom reveal"><a class="email-link" href="mailto:rohanpatilrsp@gmail.com">rohanpatilrsp@gmail.com <span>↗</span></a><div class="social-links"><a href="https://www.linkedin.com/in/rohan-patil18" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/rohan-patil-ai" target="_blank" rel="noreferrer">GitHub ↗</a><a href="RohanSanjayPatil_CV.pdf" target="_blank" rel="noreferrer">CV (PDF) ↓</a></div></div>
         </section>
     </main>
+
+    <section id="graph-view" class="graph-view" aria-hidden="true" aria-label="Interactive CV knowledge graph">
+        <div class="graph-bar">
+            <div>
+                <p class="eyebrow">CV / KNOWLEDGE GRAPH</p>
+                <p class="graph-hint">Drag nodes · hover for the story behind a link · click a project for its case study · click a section to isolate it</p>
+            </div>
+            <div class="graph-actions">
+                <button class="graph-btn" id="graph-reset" type="button">Reset view</button>
+                <button class="graph-btn" id="graph-close" type="button">← Classic view</button>
+            </div>
+        </div>
+        <div class="graph-stage" id="graph-stage">
+            <svg class="graph-edges" id="graph-edges" aria-hidden="true"></svg>
+            <div class="graph-nodes" id="graph-nodes"></div>
+            <div class="graph-tip" id="graph-tip" role="status" hidden></div>
+        </div>
+    </section>
 
     <footer class="site-footer section-shell"><span>© 2026 Rohan Sanjay Patil</span><span>Made with curiosity / Munich</span><a href="#top">Back to top ↑</a></footer>
 
@@ -242,8 +323,7 @@
         <div class="modal-panel">
             <button class="modal-close" type="button" aria-label="Close" data-close-modal>×</button>
             <div class="modal-image" id="modal-image">
-                <img id="modal-img" src="" alt="Project preview" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-md);">
-                <div class="image-placeholder" id="img-placeholder"><span>Project Screenshot</span><small>Add your image</small></div>
+                <img id="modal-img" alt="Project preview" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-md);">
             </div>
             <p class="project-index" id="modal-kicker"></p>
             <h2 id="modal-title"></h2>
@@ -254,8 +334,8 @@
         </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="script.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script defer src="script.js"></script>
 </body>
 </html>
