@@ -299,121 +299,27 @@
     ]
   };
 
-  // Deterministic force layout: sections ring the root, children fan out behind their
-  // section, then FR repulsion/attraction + AABB separation settle (no Math.random, no overlap).
-  function computeLayout(nodes, edges, width, height, widths) {
-    const n = nodes.length;
-    const cx = width / 2;
-    const cy = height / 2;
-    const xs = new Array(n);
-    const ys = new Array(n);
-    const index = new Map();
-    nodes.forEach((node, i) => index.set(node.id, i));
-    const sections = nodes.map((node, i) => i).filter((i) => nodes[i].type === 'section');
-    const fans = new Map();
-    nodes.forEach((node, i) => {
-      if (!node.section) return;
-      if (!fans.has(node.section)) fans.set(node.section, []);
-      fans.get(node.section).push(i);
+  // Cluster layout: ROOT sits in the middle, each section is a labelled block of pills laid
+  // out in tidy rows — career on the left, toolkit and credentials on the right. Positions are
+  // computed, never simulated, so the same graph reads the same way every time and never overlaps.
+  const LEFT_COLUMN = ['projects', 'experience', 'education'];
+  const RIGHT_COLUMN = ['skills', 'awards', 'research'];
+  const GRAPH_ORDER = [...LEFT_COLUMN, ...RIGHT_COLUMN];
+
+  const packRows = (ids, widthOf, maxWidth, gapX) => {
+    const rows = [];
+    let row = [];
+    let used = 0;
+    ids.forEach((id) => {
+      const w = widthOf(id);
+      if (row.length && used + gapX + w > maxWidth) { rows.push({ ids: row, width: used }); row = []; used = 0; }
+      if (row.length) used += gapX;
+      row.push(id);
+      used += w;
     });
-    const rx = width * 0.28;
-    const ry = height * 0.34;
-    const reach = Math.min(width, height) * 0.3;
-    nodes.forEach((node, i) => { if (node.type === 'root') { xs[i] = cx; ys[i] = cy; } });
-    sections.forEach((si, order) => {
-      const angle = -Math.PI / 2 + (order * 2 * Math.PI) / sections.length;
-      xs[si] = cx + Math.cos(angle) * rx;
-      ys[si] = cy + Math.sin(angle) * ry;
-      const list = fans.get(nodes[si].id) || [];
-      const spread = Math.min(1.1, 0.14 * Math.max(list.length - 1, 1));
-      list.forEach((ci, j) => {
-        const a = list.length === 1 ? angle : angle - spread + (2 * spread * j) / (list.length - 1);
-        xs[ci] = xs[si] + Math.cos(a) * reach;
-        ys[ci] = ys[si] + Math.sin(a) * reach;
-      });
-    });
-    const anchorX = xs.slice();
-    const anchorY = ys.slice();
-
-    const k = Math.sqrt((width * height) / n) * 0.8;
-    const links = edges.map(([a, b]) => [index.get(a), index.get(b)]).filter(([a, b]) => a !== undefined && b !== undefined);
-    const halfW = widths.map((w) => w / 2 + 8);
-    const padY = 38;
-    const minY = 22;
-    let temp = Math.min(width, height) / 6;
-
-    // AABB separation + bounds clamp; returns true when it had to push something.
-    const separate = () => {
-      let moved = false;
-      for (let i = 0; i < n; i++) {
-        for (let j = i + 1; j < n; j++) {
-          const dx = xs[j] - xs[i];
-          const dy = ys[j] - ys[i];
-          const ox = halfW[i] + halfW[j] - Math.abs(dx);
-          const oy = padY - Math.abs(dy);
-          if (ox <= 0 || oy <= 0) continue;
-          moved = true;
-          if (ox < oy) {
-            const push = ((dx >= 0 ? 1 : -1) * ox) / 2;
-            xs[i] -= push; xs[j] += push;
-          } else {
-            const push = ((dy >= 0 ? 1 : -1) * oy) / 2;
-            ys[i] -= push; ys[j] += push;
-          }
-        }
-      }
-      for (let i = 0; i < n; i++) {
-        xs[i] = Math.min(Math.max(xs[i], halfW[i]), Math.max(halfW[i], width - halfW[i]));
-        ys[i] = Math.min(Math.max(ys[i], minY), Math.max(minY, height - minY));
-      }
-      return moved;
-    };
-
-    for (let iter = 0; iter < 300; iter++) {
-      const fx = new Float64Array(n);
-      const fy = new Float64Array(n);
-      for (let i = 0; i < n; i++) {
-        for (let j = i + 1; j < n; j++) {
-          const dx = xs[j] - xs[i];
-          const dy = ys[j] - ys[i];
-          const dist = Math.hypot(dx, dy) || 0.01;
-          const force = (k * k) / dist;
-          fx[i] -= (dx / dist) * force; fy[i] -= (dy / dist) * force;
-          fx[j] += (dx / dist) * force; fy[j] += (dy / dist) * force;
-        }
-      }
-      links.forEach(([a, b]) => {
-        const dx = xs[b] - xs[a];
-        const dy = ys[b] - ys[a];
-        const dist = Math.hypot(dx, dy) || 0.01;
-        const force = (dist * dist) / k;
-        fx[a] += (dx / dist) * force; fy[a] += (dy / dist) * force;
-        fx[b] -= (dx / dist) * force; fy[b] -= (dy / dist) * force;
-      });
-      for (let i = 0; i < n; i++) {
-        const pull = nodes[i].type === 'root' ? 2 : 0.9;
-        fx[i] += (anchorX[i] - xs[i]) * pull;
-        fy[i] += (anchorY[i] - ys[i]) * pull;
-        const len = Math.hypot(fx[i], fy[i]);
-        if (len) {
-          const step = Math.min(len, temp);
-          xs[i] += (fx[i] / len) * step;
-          ys[i] += (fy[i] / len) * step;
-        }
-      }
-      separate();
-      temp *= 0.985;
-    }
-    // Forces leave a few overlaps behind; separate-only passes clear them without moving anything else.
-    for (let pass = 0; pass < 400; pass++) if (!separate()) break;
-
-    const out = new Map();
-    for (let i = 0; i < n; i++) {
-      if (!Number.isFinite(xs[i]) || !Number.isFinite(ys[i])) return null;
-      out.set(nodes[i].id, { x: xs[i], y: ys[i] });
-    }
-    return out;
-  }
+    if (row.length) rows.push({ ids: row, width: used });
+    return rows;
+  };
 
   // Graph view: DOM buttons for nodes (free focus, keyboard and a11y) + one SVG layer for edges.
   function setupGraph() {
@@ -426,22 +332,34 @@
     if (!view || !toggle || !stage || !svg || !layer || !tip) return;
     const resetBtn = document.getElementById('graph-reset');
     const closeBtn = document.getElementById('graph-close');
+    const hint = view.querySelector('.graph-hint');
+    const HINT = hint ? hint.textContent : '';
     const nodes = graphData.nodes;
     const byId = new Map(nodes.map((node) => [node.id, node]));
     const elOf = new Map();
     const pos = new Map();
-    const home = new Map();
     const incident = new Map(nodes.map((node) => [node.id, []]));
     const edges = graphData.edges.filter(([a, b]) => byId.has(a) && byId.has(b));
     const svgNS = 'http://www.w3.org/2000/svg';
+    const rootId = graphData.root;
     const edgeEls = edges.map(([a, b, kind]) => {
       const path = document.createElementNS(svgNS, 'path');
-      path.setAttribute('class', kind === 'c' ? 'graph-edge graph-edge-cross' : 'graph-edge');
+      const cls = kind === 'c' ? 'graph-edge-cross' : (a === rootId || b === rootId ? 'graph-edge-trunk' : 'graph-edge-tree');
+      path.setAttribute('class', `graph-edge ${cls}`);
       svg.appendChild(path);
       const link = { a, b, path };
       incident.get(a).push(link);
       incident.get(b).push(link);
       return link;
+    });
+    // One soft rounded box per section cluster, drawn under the edges; it moves with the layout.
+    const rectOf = new Map();
+    GRAPH_ORDER.forEach((id) => {
+      const rect = document.createElementNS(svgNS, 'rect');
+      rect.setAttribute('class', 'graph-zone');
+      rect.setAttribute('rx', '18');
+      svg.insertBefore(rect, svg.firstChild);
+      rectOf.set(id, rect);
     });
     nodes.forEach((node, index) => {
       const button = document.createElement('button');
@@ -458,79 +376,167 @@
     let isolated = null;
     let built = false;
     let lastFocus = null;
+    let autoFocus = false;
+    let widths = null;
+    let dims = { w: 0, h: 0 };
+    const zones = new Map();
+    const hiddenSet = new Set();
 
+    const measure = () => { widths = new Map(nodes.map((node) => [node.id, elOf.get(node.id).offsetWidth || 96])); };
+
+    // Pixels: row pitch and block padding, tighter on short or narrow stages, roomier when isolated.
+    const layout = (width, height, only) => {
+      const narrow = width < 1000;
+      const m = only
+        ? { pad: 20, gapX: 18, rowH: 66, head: 58 }
+        : { pad: 14, gapX: 12, rowH: narrow || height < 620 ? 40 : 48, head: 46 };
+      const widthOf = (id) => widths.get(id) || 96;
+      const blockOf = (sectionId, maxWidth) => {
+        const ids = nodes.filter((node) => node.section === sectionId).map((node) => node.id);
+        const rows = packRows(ids, widthOf, Math.max(140, maxWidth - 2 * m.pad), m.gapX);
+        const w = Math.max(widths.get(sectionId) || 110, ...rows.map((row) => row.width)) + 2 * m.pad;
+        return { id: sectionId, rows, w, h: m.head + rows.length * m.rowH + m.pad / 2 };
+      };
+      const placeBlock = (block, left, top) => {
+        pos.set(block.id, { x: left + block.w / 2, y: top + m.head * 0.37 });
+        block.rows.forEach((row, r) => {
+          let x = left + (block.w - row.width) / 2;
+          const y = top + m.head + r * m.rowH + m.rowH / 2;
+          row.ids.forEach((id) => {
+            pos.set(id, { x: x + widthOf(id) / 2, y });
+            x += widthOf(id) + m.gapX;
+          });
+        });
+        zones.set(block.id, { x: left, y: top, w: block.w, h: block.h });
+      };
+      pos.clear();
+      zones.clear();
+      if (only) {                      // isolated: one block, centred, with the whole stage to itself
+        const block = blockOf(only, Math.min(width - 40, 900));
+        const top = Math.max(96, (height - block.h + 82) / 2);
+        pos.set(rootId, { x: width / 2, y: top - 62 });
+        placeBlock(block, (width - block.w) / 2, top);
+        return height;
+      }
+      if (narrow) {                    // one column under ROOT; the stage scrolls if it runs long
+        pos.set(rootId, { x: width / 2, y: 30 });
+        let y = 78;
+        GRAPH_ORDER.forEach((id) => {
+          const block = blockOf(id, width - 24);
+          placeBlock(block, (width - block.w) / 2, y);
+          y += block.h + 22;
+        });
+        return y;
+      }
+      const colW = (width - Math.max(190, width * 0.18)) / 2 - 24;
+      let needed = height;
+      [LEFT_COLUMN, RIGHT_COLUMN].forEach((sections, column) => {
+        const blocks = sections.map((id) => blockOf(id, colW));
+        const stack = blocks.reduce((sum, block) => sum + block.h, 0);
+        const gap = Math.min(40, Math.max(14, (height - stack) / (blocks.length + 1)));
+        const total = stack + gap * (blocks.length - 1);
+        needed = Math.max(needed, total + 48);
+        let y = Math.max(20, (height - total) / 2);
+        blocks.forEach((block) => {
+          const left = column === 0 ? 24 + (colW - block.w) / 2 : width - 24 - colW + (colW - block.w) / 2;
+          placeBlock(block, left, y);
+          y += block.h + gap;
+        });
+      });
+      pos.set(rootId, { x: width / 2, y: height / 2 });
+      return needed;
+    };
+    const drawZones = () => {
+      rectOf.forEach((rect, id) => {
+        const z = zones.get(id);
+        rect.classList.toggle('is-isolated', id === isolated);
+        rect.classList.toggle('gone', hiddenSet.has(id));
+        if (!z) return;
+        rect.setAttribute('x', z.x.toFixed(1));
+        rect.setAttribute('y', z.y.toFixed(1));
+        rect.setAttribute('width', z.w.toFixed(1));
+        rect.setAttribute('height', z.h.toFixed(1));
+      });
+    };
     const drawEdges = () => {
       edgeEls.forEach(({ a, b, path }) => {
+        const hidden = hiddenSet.has(a) || hiddenSet.has(b);
+        path.style.display = hidden ? 'none' : '';
+        if (hidden) return;
         const pa = pos.get(a);
         const pb = pos.get(b);
-        if (!pa || !pb) return;
-        path.setAttribute('d', `M${pa.x.toFixed(1)} ${pa.y.toFixed(1)}L${pb.x.toFixed(1)} ${pb.y.toFixed(1)}`);
+        if (pa && pb) path.setAttribute('d', `M${pa.x.toFixed(1)} ${pa.y.toFixed(1)}L${pb.x.toFixed(1)} ${pb.y.toFixed(1)}`);
       });
     };
     const place = () => {
       nodes.forEach((node) => {
         const p = pos.get(node.id);
         const el = elOf.get(node.id);
+        if (!p) return;
         el.style.left = `${p.x}px`;
         el.style.top = `${p.y}px`;
       });
+      drawZones();
       drawEdges();
     };
     const showTip = (node, x, y) => {
-      const width = stage.clientWidth;
-      const height = stage.clientHeight;
       tip.innerHTML = `<b></b><span></span>`;
       tip.firstChild.textContent = node.label;
       tip.lastChild.textContent = node.intro;
       tip.hidden = false;
-      tip.style.left = `${Math.min(Math.max(x, 132), Math.max(132, width - 132))}px`;
-      tip.style.top = `${Math.min(Math.max(y, 74), Math.max(74, height - 8))}px`;
+      tip.style.left = `${Math.min(Math.max(x, 132), Math.max(132, dims.w - 132))}px`;
+      tip.style.top = `${Math.min(Math.max(y, 74), Math.max(74, dims.h - 8))}px`;
     };
     const hideTip = () => { tip.hidden = true; };
     const highlight = (id) => {
       const neighbors = new Set();
       if (id) incident.get(id).forEach((link) => neighbors.add(link.a === id ? link.b : link.a));
       layer.classList.toggle('has-active', Boolean(id));
+      svg.classList.toggle('has-active', Boolean(id));
       edgeEls.forEach(({ a, b, path }) => path.classList.toggle('hl', Boolean(id) && (a === id || b === id)));
       elOf.forEach((el, key) => el.classList.toggle('hl', Boolean(id) && (key === id || neighbors.has(key))));
     };
-    const applyIsolate = () => {
-      const members = new Set(isolated ? [isolated] : []);
-      if (isolated) nodes.forEach((node) => { if (node.section === isolated) members.add(node.id); });
-      elOf.forEach((el, id) => el.classList.toggle('dim', Boolean(isolated) && !members.has(id)));
-      edgeEls.forEach(({ a, b, path }) => path.classList.toggle('dim', Boolean(isolated) && !members.has(a) && !members.has(b)));
+    // Isolating a section takes every other node off the stage and re-lays out just that block —
+    // the graph equivalent of clicking "Projects" in the classic nav.
+    const syncClasses = () => {
+      hiddenSet.clear();
+      if (isolated) nodes.forEach((node) => {
+        if (node.id !== isolated && node.id !== rootId && node.section !== isolated) hiddenSet.add(node.id);
+      });
+      elOf.forEach((el, id) => {
+        el.classList.toggle('gone', hiddenSet.has(id));
+        el.classList.toggle('is-isolated', id === isolated);
+      });
       layer.classList.toggle('is-isolated', Boolean(isolated));
     };
-
     const build = () => {
-      const width = Math.max(stage.clientWidth, 320);
-      const height = Math.max(stage.clientHeight, 320);
-      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-      svg.setAttribute('width', width);
-      svg.setAttribute('height', height);
-      const widths = nodes.map((node) => elOf.get(node.id).offsetWidth || 96);
-      // shortcut: below ~560px of stage width the 46 pills overlap; upgrade to a pan/zoom stage if mobile graph use matters.
-      const layout = computeLayout(nodes, edges, width, height, widths);
-      nodes.forEach((node, index) => {
-        const point = (layout && layout.get(node.id)) || { x: ((index % 7) + 0.5) * (width / 7), y: (Math.floor(index / 7) + 0.5) * (height / 7) };
-        home.set(node.id, { x: point.x, y: point.y });
-        pos.set(node.id, { x: point.x, y: point.y });
-      });
+      const width = Math.max(stage.clientWidth, 300);
+      const height = Math.max(stage.clientHeight, 300);
+      syncClasses();
+      measure();                       // after the classes, so pill widths match the current font size
+      const content = layout(width, height, isolated);
+      dims = { w: width, h: content };
+      svg.setAttribute('viewBox', `0 0 ${width} ${content}`);
+      svg.style.width = `${width}px`;
+      svg.style.height = `${content}px`;
+      layer.style.height = `${content}px`;
+      stage.classList.toggle('is-scroll', content > height + 4);
+      stage.scrollTop = 0;
+      if (hint) hint.textContent = isolated
+        ? `${byId.get(isolated).label} isolated · click it again, ROOT, or empty space to see everything`
+        : HINT;
       place();
-      applyIsolate();
     };
-
     const activate = (node) => {
       if (node.type === 'section') {
         isolated = isolated === node.id ? null : node.id;
-        applyIsolate();
-        const p = pos.get(node.id);
-        if (isolated && p) showTip({ label: `${node.label} — isolated`, intro: 'Click the section again or an empty spot to see everything.' }, p.x, p.y - 26);
-        else hideTip();
+        build();
+        hideTip();
         return;
       }
       if (node.type === 'project') { openProject(node.id); return; }
       if (node.type === 'root') {
+        if (isolated) { isolated = null; build(); hideTip(); return; }
         close();
         document.getElementById('contact')?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
       }
@@ -538,7 +544,7 @@
     const bounds = (el) => {
       const halfX = el.offsetWidth / 2 + 6;
       const halfY = el.offsetHeight / 2 + 6;
-      return { minX: halfX, maxX: Math.max(halfX, stage.clientWidth - halfX), minY: halfY, maxY: Math.max(halfY, stage.clientHeight - halfY) };
+      return { minX: halfX, maxX: Math.max(halfX, dims.w - halfX), minY: halfY, maxY: Math.max(halfY, dims.h - halfY) };
     };
 
     nodes.forEach((node) => {
@@ -589,8 +595,8 @@
         hideTip();
       };
       el.addEventListener('pointerenter', enter);
-      // focus only highlights: the view autofocuses ROOT on open, a tip there would pop over the graph
-      el.addEventListener('focus', () => { if (!drag) highlight(node.id); });
+      // focus highlights too, except the autofocus on open: dimming the whole graph on arrival helps nobody
+      el.addEventListener('focus', () => { if (!drag && !autoFocus) highlight(node.id); autoFocus = false; });
       el.addEventListener('pointerleave', leave);
       el.addEventListener('blur', leave);
     });
@@ -602,7 +608,10 @@
       document.body.classList.add('graph-mode');
       toggle.setAttribute('aria-pressed', 'true');
       toggle.textContent = 'Classic view';
-      if (!built) { build(); built = true; }
+      isolated = null;
+      build();
+      built = true;
+      autoFocus = true;
       elOf.get(graphData.root)?.focus();
     };
     const close = () => {
@@ -624,15 +633,13 @@
     closeBtn?.addEventListener('click', close);
     resetBtn?.addEventListener('click', () => {
       isolated = null;
-      applyIsolate();
-      nodes.forEach((node) => { const p = home.get(node.id); if (p) pos.set(node.id, { x: p.x, y: p.y }); });
-      place();
+      build();
       hideTip();
     });
     stage.addEventListener('click', (event) => {
       if (event.target !== stage || !isolated) return;
       isolated = null;
-      applyIsolate();
+      build();
       hideTip();
     });
     document.addEventListener('keydown', (event) => {

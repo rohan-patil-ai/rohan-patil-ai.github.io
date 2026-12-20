@@ -535,6 +535,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 
 /* ---- graph view ---- */
 body.graph-mode { overflow: hidden; }
+html:has(body.graph-mode) { overflow: hidden; }
 body.graph-mode main { visibility: hidden; }
 .graph-view {
   position: fixed;
@@ -572,11 +573,17 @@ body.graph-mode .graph-view { display: flex; }
   background: rgba(10, 10, 10, 0.6);
   overflow: hidden;
 }
+.graph-stage.is-scroll { overflow-y: auto; }
 .graph-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.graph-edge { fill: none; stroke: rgba(240, 240, 240, 0.18); stroke-width: 1; transition: stroke 0.2s, opacity 0.2s; }
-.graph-edge-cross { stroke: rgba(204, 255, 0, 0.22); stroke-dasharray: 3 4; }
-.graph-edge.hl { stroke: var(--color-accent); stroke-width: 1.6; }
-.graph-edge.dim { opacity: 0.12; }
+.graph-zone { fill: rgba(255, 255, 255, 0.022); stroke: rgba(255, 255, 255, 0.07); stroke-width: 1; transition: stroke 0.2s, fill 0.2s; }
+.graph-zone.is-isolated { fill: rgba(204, 255, 0, 0.035); stroke: rgba(204, 255, 0, 0.28); }
+.graph-zone.gone { display: none; }
+.graph-edge { fill: none; stroke: rgba(240, 240, 240, 0.16); stroke-width: 1; transition: stroke 0.2s, opacity 0.2s; }
+.graph-edge-tree { stroke: rgba(240, 240, 240, 0.12); }
+.graph-edge-trunk { stroke: rgba(240, 240, 240, 0.34); stroke-width: 1.2; }
+.graph-edge-cross { stroke: rgba(204, 255, 0, 0.07); stroke-dasharray: 3 4; }
+.graph-edges.has-active .graph-edge:not(.hl) { opacity: 0.08; }
+.graph-edge.hl { stroke: var(--color-accent); stroke-width: 1.6; opacity: 1; }
 .graph-nodes { position: absolute; inset: 0; pointer-events: none; }
 .graph-node {
   position: absolute;
@@ -594,7 +601,7 @@ body.graph-mode .graph-view { display: flex; }
   cursor: grab;
   touch-action: none;
   user-select: none;
-  transition: opacity 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+  transition: opacity 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, visibility 0.2s;
 }
 .graph-view.is-open .graph-node { animation: graph-node-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 @keyframes graph-node-in {
@@ -617,14 +624,16 @@ body.graph-mode .graph-view { display: flex; }
   border-color: var(--color-border-strong);
   padding: 8px 14px;
 }
-.graph-node-skill, .graph-node-award, .graph-node-idea { color: var(--color-muted); }
-.graph-node-award, .graph-node-idea { border-style: dashed; }
+.graph-node-award, .graph-node-idea { color: var(--color-muted); border-style: dashed; }
+.graph-nodes.is-isolated .graph-node { font-size: 13px; padding: 8px 16px; }
+.graph-nodes.is-isolated .graph-node-root { font-size: 16px; padding: 12px 20px; }
 .graph-node:hover, .graph-node:focus-visible { border-color: var(--color-accent); color: var(--color-accent); box-shadow: 0 0 18px rgba(204, 255, 0, 0.18); outline: none; }
 .graph-node:focus-visible { box-shadow: 0 0 0 2px var(--color-accent); }
 .graph-node.dragging { cursor: grabbing; z-index: 3; }
 .graph-node.hl { border-color: var(--color-accent); }
 .graph-nodes.has-active .graph-node:not(.hl) { opacity: 0.3; }
-.graph-node.dim { opacity: 0.18; }
+.graph-node.is-isolated { background: var(--color-accent); color: #050505; border-color: var(--color-accent); }
+.graph-node.gone { opacity: 0; visibility: hidden; }
 .graph-tip {
   position: absolute;
   z-index: 5;
