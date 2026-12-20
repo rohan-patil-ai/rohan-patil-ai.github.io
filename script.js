@@ -352,15 +352,6 @@
       incident.get(b).push(link);
       return link;
     });
-    // One soft rounded box per section cluster, drawn under the edges; it moves with the layout.
-    const rectOf = new Map();
-    GRAPH_ORDER.forEach((id) => {
-      const rect = document.createElementNS(svgNS, 'rect');
-      rect.setAttribute('class', 'graph-zone');
-      rect.setAttribute('rx', '18');
-      svg.insertBefore(rect, svg.firstChild);
-      rectOf.set(id, rect);
-    });
     nodes.forEach((node, index) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -379,7 +370,6 @@
     let autoFocus = false;
     let widths = null;
     let dims = { w: 0, h: 0 };
-    const zones = new Map();
     const hiddenSet = new Set();
 
     const measure = () => { widths = new Map(nodes.map((node) => [node.id, elOf.get(node.id).offsetWidth || 96])); };
@@ -407,10 +397,8 @@
             x += widthOf(id) + m.gapX;
           });
         });
-        zones.set(block.id, { x: left, y: top, w: block.w, h: block.h });
       };
       pos.clear();
-      zones.clear();
       if (only) {                      // isolated: one block, centred, with the whole stage to itself
         const block = blockOf(only, Math.min(width - 40, 900));
         const top = Math.max(96, (height - block.h + 82) / 2);
@@ -446,18 +434,6 @@
       pos.set(rootId, { x: width / 2, y: height / 2 });
       return needed;
     };
-    const drawZones = () => {
-      rectOf.forEach((rect, id) => {
-        const z = zones.get(id);
-        rect.classList.toggle('is-isolated', id === isolated);
-        rect.classList.toggle('gone', hiddenSet.has(id));
-        if (!z) return;
-        rect.setAttribute('x', z.x.toFixed(1));
-        rect.setAttribute('y', z.y.toFixed(1));
-        rect.setAttribute('width', z.w.toFixed(1));
-        rect.setAttribute('height', z.h.toFixed(1));
-      });
-    };
     const drawEdges = () => {
       edgeEls.forEach(({ a, b, path }) => {
         const hidden = hiddenSet.has(a) || hiddenSet.has(b);
@@ -476,7 +452,6 @@
         el.style.left = `${p.x}px`;
         el.style.top = `${p.y}px`;
       });
-      drawZones();
       drawEdges();
     };
     const showTip = (node, x, y) => {
