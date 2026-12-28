@@ -17,7 +17,8 @@
     blackjack: { kicker: 'REINFORCEMENT LEARNING', title: 'Teaching an agent to play the odds.', summary: 'Tabular Q-learning and policy exploration in Blackjack.', body: 'Tabular RL agent over 100K to 5M simulated hands with card counting, two rule variations and 0–4% house edge. State space: (player sum, dealer card, usable ace). Three approaches: Monte Carlo (full-episode updates, stable but slow), Q-Learning (online bootstrapping, faster convergence) and Double Q-Learning (decoupled selection/evaluation to remove overestimation bias). The learned policy matches textbook optimal play (hit 12 vs. dealer 3, stand on 17) and lifted the natural Blackjack win rate from 42.29% to 42.75% (+0.46 pp, 1%+ relative).', stack: 'Stack: Python · NumPy · Matplotlib', stats: ['42.29% → 42.75%', '100K–5M hands', 'Double Q'], github: 'https://github.com/rohan-patil-ai/Blackjack21', image: 'preview/blackjack.svg' },
     'edge-cv': { kicker: 'THWS / EXPLAINABLE MEDICAL AI & EDGE', title: 'Accurate at 94% recall, small enough for the edge.', summary: 'Explainable pneumonia detection and Taylor-pruned edge inference.', body: 'Fine-tuned ResNet50 for pneumonia detection with Grad-CAM and LIME explanations (94% recall, 87% accuracy). Then pruned MobileNetV2 with iterative Taylor pruning to 50% sparsity while keeping 95.2% accuracy, shrinking the model from 8.9 MB to 6.1 MB (−31%) and serving it in ~60 ms via TensorRT at 10+ FPS. Built with 2 teammates.', stack: 'Stack: PyTorch · ResNet50 · MobileNetV2 · TensorRT · Grad-CAM · LIME', stats: ['94% recall', '95.2% accuracy', '10+ FPS'], github: 'https://lnkd.in/ehPJ8Jqn', image: '' },
     waterfowl: { kicker: 'THWS / UAV DETECTION', title: 'Finding 7×7 px birds in thermal and RGB imagery.', summary: 'YOLOv8 early fusion for tiny UAV targets.', body: 'YOLOv8 early-fusion detector that aligns 512×640 thermal heatmaps with 3000×4000 RGB frames to find 7×7 px waterfowl: 90.5% thermal mAP50 and 91.8% fused precision. Built with 2 teammates.', stack: 'Stack: YOLOv8 · PyTorch · OpenCV', stats: ['90.5% thermal mAP50', '91.8% fused precision', '7×7 px targets'], github: '', image: '' },
-    bmsit: { kicker: 'BMSIT THESIS / ENSEMBLE ML', title: 'Predicting urban safety from imbalanced data.', summary: 'Ensemble suspect prediction for urban safety analytics.', body: 'Ensemble ML framework combining k-NN, Random Forest and Extra Trees for fast criminal-suspect prediction: 96% precision and 97% F1 (+4% over baseline), plus 93.5% accuracy on socio-economic imbalance analysis.', stack: 'Stack: Python · scikit-learn · Pandas', stats: ['96% precision', '97% F1', '+4% vs. baseline'], github: '', image: '' }
+    bmsit: { kicker: 'BMSIT THESIS / ENSEMBLE ML', title: 'Predicting urban safety from imbalanced data.', summary: 'Ensemble suspect prediction for urban safety analytics.', body: 'Ensemble ML framework combining k-NN, Random Forest and Extra Trees for fast criminal-suspect prediction: 96% precision and 97% F1 (+4% over baseline), plus 93.5% accuracy on socio-economic imbalance analysis.', stack: 'Stack: Python · scikit-learn · Pandas', stats: ['96% precision', '97% F1', '+4% vs. baseline'], github: '', image: '' },
+    'de-stt': { kicker: 'SIDE PROJECT / PRIVACY-FIRST SPEECH-TO-TEXT', title: 'German speech-to-text that redacts personal data before you read it.', summary: 'Self-hosted Whisper with rule-based PII redaction.', body: 'Self-hosted German speech-to-text: faster-whisper (small, CPU int8, RTF ≈ 0.02 on a 10 s clip) runs locally so audio never leaves the machine, behind FastAPI with HTTP and WebSocket streaming. Redaction rules are tuned for what ASR actually writes — IBAN, email (including spoken "at" and the @-less form Whisper produces), phone, postcode + city and street addresses — with leftmost-longest overlap resolution, and every manual transcript edit is re-redacted. Hardened for self-hosting: bearer-token auth, 60 req/min per-IP rate limit, 50 MB upload cap, non-blocking ASR via asyncio.to_thread, capped WebSocket buffers, Docker with a persistent model cache, GitHub Actions CI and 28 pytest tests. Next: a token-classification model so first names are caught too.', stack: 'Stack: faster-whisper · FastAPI · WebSocket · Python · Docker · GitHub Actions', stats: ['RTF ~0.02 on CPU', '5 PII entity types', '28 tests in CI'], github: 'https://github.com/rohan-patil-ai/Local-German-stt', image: '' }
   };
 
   function setupCanvas(canvas) {
@@ -227,7 +228,7 @@
     root: 'me',
     nodes: [
       { id: 'me', label: 'ROHAN', type: 'root', intro: 'AI Engineer — multi-agent systems, GraphRAG and evaluation. Munich, available from April 2027.' },
-      { id: 'projects', label: 'Projects', type: 'section', intro: '9 builds. Click a project node for its case study.' },
+      { id: 'projects', label: 'Projects', type: 'section', intro: '10 builds. Click a project node for its case study.' },
       { id: 'experience', label: 'Experience', type: 'section', intro: 'BMW Group thesis and internship, JMU Würzburg, Compsoft.' },
       { id: 'education', label: 'Education', type: 'section', intro: 'MSc AI at THWS, BE CSE at BMSIT Bengaluru.' },
       { id: 'skills', label: 'Skills', type: 'section', intro: '16 core tools; edges show what used them.' },
@@ -242,6 +243,7 @@
       { id: 'edge-cv', label: 'Edge CV (pneumonia)', type: 'project', section: 'projects', intro: 'ResNet50 + Grad-CAM/LIME; Taylor-pruned MobileNetV2 at 10+ FPS.' },
       { id: 'waterfowl', label: 'Waterfowl UAV', type: 'project', section: 'projects', intro: 'YOLOv8 early fusion of thermal + RGB for 7×7 px targets.' },
       { id: 'bmsit', label: 'Suspect prediction', type: 'project', section: 'projects', intro: 'k-NN + Random Forest + Extra Trees: 96% precision, 97% F1.' },
+      { id: 'de-stt', label: 'German STT + PII', type: 'project', section: 'projects', intro: 'Self-hosted German Whisper STT with PII redaction: RTF ~0.02 on CPU, 28 tests in CI.' },
       { id: 'exp-thesis', label: 'BMW · Thesis', type: 'role', section: 'experience', intro: '10/2026–03/2027: evidence-grounded multi-agent orchestration on a temporal Neo4j graph.' },
       { id: 'exp-bmw', label: 'BMW · AI Engineer', type: 'role', section: 'experience', intro: '03–09/2026: tool-calling multi-agent retrieval over 10M+ Neo4j nodes, answers in under 30s.' },
       { id: 'exp-jmu', label: 'JMU · Web automation', type: 'role', section: 'experience', intro: '01–03/2026: in-house n8n pipeline and CMS→Hugo→Docker→CI/CD→Nginx on every push.' },
@@ -275,7 +277,7 @@
     ],
     edges: [
       ['me', 'projects'], ['me', 'experience'], ['me', 'education'], ['me', 'skills'], ['me', 'awards'], ['me', 'research'],
-      ['projects', 'hpylori'], ['projects', 'bmw-cairo'], ['projects', 'viktor'], ['projects', 'tunix'], ['projects', 'caira'], ['projects', 'blackjack'], ['projects', 'edge-cv'], ['projects', 'waterfowl'], ['projects', 'bmsit'],
+      ['projects', 'hpylori'], ['projects', 'bmw-cairo'], ['projects', 'viktor'], ['projects', 'tunix'], ['projects', 'caira'], ['projects', 'blackjack'], ['projects', 'edge-cv'], ['projects', 'waterfowl'], ['projects', 'bmsit'], ['projects', 'de-stt'],
       ['experience', 'exp-thesis'], ['experience', 'exp-bmw'], ['experience', 'exp-jmu'], ['experience', 'exp-compsoft'],
       ['education', 'edu-msc'], ['education', 'edu-be'],
       ['skills', 'sk-python'], ['skills', 'sk-pytorch'], ['skills', 'sk-neo4j'], ['skills', 'sk-graphrag'], ['skills', 'sk-rag'], ['skills', 'sk-vllm'], ['skills', 'sk-faiss'], ['skills', 'sk-tfidf'], ['skills', 'sk-yolo'], ['skills', 'sk-opencv'], ['skills', 'sk-k8s'], ['skills', 'sk-docker'], ['skills', 'sk-react'], ['skills', 'sk-grpo'], ['skills', 'sk-sklearn'], ['skills', 'sk-tensorrt'],
@@ -290,6 +292,7 @@
       ['edge-cv', 'sk-pytorch', 'c'], ['edge-cv', 'sk-opencv', 'c'], ['edge-cv', 'sk-tensorrt', 'c'], ['edge-cv', 'edu-msc', 'c'], ['edge-cv', 'res-pruning', 'c'],
       ['waterfowl', 'sk-yolo', 'c'], ['waterfowl', 'sk-opencv', 'c'], ['waterfowl', 'edu-msc', 'c'],
       ['bmsit', 'sk-python', 'c'], ['bmsit', 'sk-sklearn', 'c'], ['bmsit', 'edu-be', 'c'],
+      ['de-stt', 'sk-python', 'c'], ['de-stt', 'sk-docker', 'c'],
       ['exp-thesis', 'sk-neo4j', 'c'], ['exp-thesis', 'sk-graphrag', 'c'], ['exp-thesis', 'edu-msc', 'c'], ['exp-thesis', 'res-backtest', 'c'],
       ['exp-bmw', 'sk-neo4j', 'c'], ['exp-bmw', 'sk-graphrag', 'c'], ['exp-bmw', 'sk-k8s', 'c'], ['exp-bmw', 'sk-docker', 'c'], ['exp-bmw', 'award-bmw', 'c'],
       ['exp-jmu', 'sk-docker', 'c'],

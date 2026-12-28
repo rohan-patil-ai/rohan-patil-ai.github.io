@@ -10,7 +10,7 @@
   <a href="RohanSanjayPatil_CV.pdf"><img src="https://img.shields.io/badge/CV-Download_PDF-ccff00?style=for-the-badge&labelColor=050505" alt="CV (PDF)"></a>
 </p>
 
-<p align="center"><sub><b>Portfolio:</b> the same story as an interactive knowledge graph — 46 nodes, 98 edges, case studies on click.</sub></p>
+<p align="center"><sub><b>Portfolio:</b> the same story as an interactive knowledge graph — 47 nodes, 101 edges, case studies on click.</sub></p>
 
 ---
 
@@ -126,6 +126,7 @@ I build AI systems that have to be **right, not just impressive**: agents that c
 
 | Project | What it does | Stack |
 |:---|:---|:---|
+| **Local German STT with PII redaction** `side project` · [repo](https://github.com/rohan-patil-ai/Local-German-stt) | Self-hosted German speech-to-text: faster-whisper runs locally and every transcript is redacted (IBAN, email, phone, postcode + city, street address) before anyone reads it. FastAPI + WebSocket streaming, token auth, rate limit, Docker, 28 tests in CI. | faster-whisper · FastAPI · WebSocket · Docker |
 | **CAIRA — on-premise student mentor** `CAIRO.thws` | Privacy-first bilingual (EN/DE) RAG over 50+ administrative PDFs; documents never leave campus. Moving to vLLM behind FastAPI/Nginx cut answers from 60 s to **under 5 s (12×)**. | Qwen 1.5-7B · multilingual-e5-small · FAISS · vLLM · Gradio |
 | **Blackjack reinforcement learning** | Monte Carlo, Q-Learning and Double Q-Learning over 100K–5M hands; learned policy matches textbook optimal play, win rate 42.29% → 42.75%. | Python · NumPy · Matplotlib |
 | **Explainable medical AI &amp; edge** | ResNet50 pneumonia detection (94% recall, 87% accuracy, Grad-CAM + LIME); Taylor-pruned MobileNetV2 at 50% sparsity: 95.2% accuracy, 8.9 → 6.1 MB, 10+ FPS via TensorRT. | PyTorch · TensorRT · Grad-CAM · LIME |
@@ -163,13 +164,13 @@ I build AI systems that have to be **right, not just impressive**: agents that c
     </td>
     <td width="50%" valign="top">
       <b>Vision &amp; documents</b><br>
-      YOLOv8 · Faster R-CNN · ResNet50 · MobileNetV2 · TensorRT · Grad-CAM · LIME · QuPath · PyMuPDF · Tesseract OCR · OpenCV
+      YOLOv8 · Faster R-CNN · ResNet50 · MobileNetV2 · TensorRT · Grad-CAM · LIME · QuPath · PyMuPDF · Tesseract OCR · faster-whisper · OpenCV
     </td>
   </tr>
   <tr>
     <td valign="top">
       <b>Infra &amp; data</b><br>
-      ArgoCD (GitOps) · GitLab CI/CD · Palantir Foundry · Neo4j (Cypher) · SQL / NoSQL · n8n · Hubble UI · Microsoft Copilot in daily use
+      ArgoCD (GitOps) · GitLab CI/CD · GitHub Actions · Palantir Foundry · Neo4j (Cypher) · SQL / NoSQL · n8n · Hubble UI · Microsoft Copilot in daily use
     </td>
     <td valign="top">
       <b>Apps &amp; BI</b><br>
